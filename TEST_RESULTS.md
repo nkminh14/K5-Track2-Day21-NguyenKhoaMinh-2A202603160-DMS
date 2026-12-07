@@ -196,3 +196,13 @@ review_log statuses, one root cause → several flags, link caveat) and ends wit
 at in CVAT, usual fix) for the rules present. Every rule in `RULES` has help text (unit test). Rendered from
 `demo rehearse --mode offline` and checked in headless Chrome; samples in `examples/demo_offline/report_*.html`.
 Tests: 81 passed, 1 skipped; demo rehearse offline PASS.
+
+## Group g01 Git collaboration setup verification (2026-12-07)
+
+| What | Command | Result |
+|---|---|---|
+| Preflight (offline, with prepared g01) | `python -m dms_lab preflight --cvat off` | 24 checks, 0 FAIL, 0 WARN (Python 3.12.10, FFmpeg 9.1) |
+| Unit / fixture tests | `python -m pytest -q` | **84 passed, 1 skipped** |
+| Offline demo rehearsal | `python -m dms_lab demo rehearse --mode offline` | **PASS** (offline synthetic fixture only — not a live round-trip) |
+| PII sanitizer smoke check | `scripts/team_workflow.py` (`sanitize_zip_to` + `verify_clean_zip`) | **PASS** (`<owner>`/`<assignee>` stripped, XML parsed cleanly) |
+
