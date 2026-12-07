@@ -1,19 +1,19 @@
 layer,item_id,clip_id,sample_id,result,issue_id,evidence,reviewer,reviewed_at,version
-A,A1,g01-c3,,,,,C (VTN),2026-12-07,68483fe04394
-A,A2,g01-c3,,,,,C (VTN),2026-12-07,68483fe04394
-A,A3,g01-c3,,,,,C (VTN),2026-12-07,68483fe04394
-A,A4,g01-c3,,,,,C (VTN),2026-12-07,68483fe04394
-A,A5,g01-c3,,,,,C (VTN),2026-12-07,68483fe04394
-A,A6,g01-c3,,,,,C (VTN),2026-12-07,68483fe04394
-A,A7,g01-c3,,,,,C (VTN),2026-12-07,68483fe04394
-A,A8,g01-c3,,,,,C (VTN),2026-12-07,68483fe04394
-B,B1,g01-c3,,,,,C (VTN),2026-12-07,68483fe04394
-B,B2,g01-c3,,,,,C (VTN),2026-12-07,68483fe04394
-B,B3,g01-c3,,,,,C (VTN),2026-12-07,68483fe04394
-B,B4,g01-c3,,,,,C (VTN),2026-12-07,68483fe04394
-B,B5,g01-c3,,,,,C (VTN),2026-12-07,68483fe04394
-B,B6,g01-c3,,,,,C (VTN),2026-12-07,68483fe04394
-B,B7,g01-c3,,,,,C (VTN),2026-12-07,68483fe04394
-A,A6,g01-c3r,,,,,C (VTN),2026-12-07,68483fe04394
-A,A7,g01-c3r,,,,,C (VTN),2026-12-07,68483fe04394
-A,A8,g01-c3r,,,,,C (VTN),2026-12-07,68483fe04394
+A,A1,g01-c3,frames 0..479,pass,EYE_AGGREGATE_MISMATCH-288bf83866,Fixed eye aggregate on 217..246; all 480 frames conform to v1.1 enums with single driver track drv-g01,C (VTN),2026-12-07,11c5b4b5c315
+A,A2,g01-c3,frames 14..32,pass,,"Verified clear-glasses eye states: 14 half, 15..29 closed (15 frames), 30..32 half; open elsewhere when unoccluded",C (VTN),2026-12-07,11c5b4b5c315
+A,A3,g01-c3,"70..99, 164..177, 217..246, 349..381",pass,,"Mask (70..99, 349..381 -> mouth=occluded), hand (164..177 -> eye_left/eye=occluded), opaque sunglasses (217..246 -> eyes=occluded, gaze=unknown)",C (VTN),2026-12-07,11c5b4b5c315
+A,A4,g01-c3,clips.csv,pass,,Modality recorded accurately as synthetic_rgb,C (VTN),2026-12-07,11c5b4b5c315
+A,A5,g01-c3,"70..99, 127..135, 164..177, 217..246, 349..381",pass,REVIEW_FLAG-f85cbfde0c,Fixed can_review=true on blur interval 127..135; all occlusion and blur intervals carry matching review_reason and can_review=true,C (VTN),2026-12-07,11c5b4b5c315
+A,A6,g01-c3,"f00095, f00170, f00217",pass,OUTSIDE_REASON-54f5509584,All 3 synthetic anchors grouped (face_uid=g01-c3-drv + 7 skeletons) with mask/hand/sunglasses visibility reasons set,C (VTN),2026-12-07,11c5b4b5c315
+A,A7,g01-c3,"f00095, f00170, f00217",pass,,Outside used for unobservable mask lips (f00095) & opaque sunglasses eyes (f00217); occluded used for estimable lower nose & hand-covered left eye,C (VTN),2026-12-07,11c5b4b5c315
+A,A8,g01-c3,clips.csv,pass,,driver_id=drv-g01 and CC0-synthetic / perm-synth-0001 verified,C (VTN),2026-12-07,11c5b4b5c315
+B,B1,g01-c3,events.csv,pass,,Confirmed yawn event 282..311 lies strictly inside visible frames 0..479,C (VTN),2026-12-07,11c5b4b5c315
+B,B2,g01-c3,"15..29, 282..311",pass,EVENT_DURATION-61211d4d34,15-frame eye closure (15..29 = 0.500s) set false per >0.5s (>=16f) rule; 30-frame yawn (282..311 = 1.000s) confirmed true,C (VTN),2026-12-07,11c5b4b5c315
+B,B3,g01-c3,frames 282..312,pass,,yawn_event=true at frame 282 and false at exact end+1 frame 312,C (VTN),2026-12-07,11c5b4b5c315
+B,B4,g01-c3,events.csv,pass,EVENT_DURATION-61211d4d34,Removed false-positive 15-frame eyes_closed event; 1 true yawn event retained,C (VTN),2026-12-07,11c5b4b5c315
+B,B5,g01-c3,events.csv,pass,,No overlapping same-type events; clean CVAT XML round-trip,C (VTN),2026-12-07,11c5b4b5c315
+B,B6,g01-c3,"70..99, 127..135, 164..177, 217..246, 349..381",pass,,Respective event fields set to unknown whenever underlying eye/mouth/gaze evidence is occluded or blurred; never bridged across unknown,C (VTN),2026-12-07,11c5b4b5c315
+B,B7,g01-c3,normalization_report.json,pass,,Export SHA-256 and guideline dms-lab-v1.1 consistent across normalized CSVs,C (VTN),2026-12-07,11c5b4b5c315
+A,A6,g01-c3r,g01-c3r_lapa_3499930831_0.jpg,pass,VISIBILITY_MIN-95c251fce5,"Target face (343,394) face_uid=g01-c3r-drv + 7 skeletons grouped; outer right brow under bangs marked occluded + hair",C (VTN),2026-12-07,11c5b4b5c315
+A,A7,g01-c3r,g01-c3r_lapa_3499930831_0.jpg,pass,,Wide-open laughing mouth separated cleanly into outer lip vermilion (moingoai 30..41) and inner oral opening (moitrong 42..49),C (VTN),2026-12-07,11c5b4b5c315
+A,A8,g01-c3r,clips.csv,pass,,"Central target face near (343,394) labelled; LaPa teaching licence verified",C (VTN),2026-12-07,11c5b4b5c315
