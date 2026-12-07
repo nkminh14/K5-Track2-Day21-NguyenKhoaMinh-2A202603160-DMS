@@ -6,7 +6,7 @@
 
 ## Lệnh tái lập kết quả (Reproducibility)
 
-Các lệnh `python -m dms_lab` nhóm đã chạy từ gốc repo trên các bản ZIP đã làm sạch thông tin cá nhân:
+Các lệnh `python -m dms_lab` nhóm đã chạy từ gốc repo trên các bản ZIP annotations-only đã làm sạch thông tin cá nhân:
 
 ```powershell
 # 1. Kiểm tra dữ liệu và môi trường
@@ -19,7 +19,7 @@ python -m dms_lab create-tasks --clips c2 --apply
 python -m dms_lab create-tasks --clips c3 --apply
 python -m dms_lab create-tasks --clips c1 --replica 2 --apply
 
-# 3. Xuất annotations-only từ CVAT
+# 3. Xuất annotations-only từ CVAT cục bộ (tắt Save images, làm sạch <owner>/<assignee>)
 python -m dms_lab export --out exports/before
 python -m dms_lab export --out exports/after
 python -m dms_lab export --replica 2 --out exports/overlap
@@ -43,8 +43,8 @@ python -m dms_lab qc --input qc/qc_input_after.yaml --before qc/qc_input_before.
 
 ## Bảng đóng góp thành viên
 
-| Thành viên | Vai trò | Đóng góp |
-|---|---|---|
-| A (CTTH) | Data Engineer / QC, Annotator & QC c1 | Gán nhãn state & 50 điểm landmark cho `g01-c1` và `g01-c1r`; tự review cờ lỗi, sửa trên CVAT và điền phiếu QC cho `c1`; chạy pipeline gộp toàn nhóm (`normalize`, `check`, `compare`, `qc`) và đóng gói nộp bài. |
-| B (NKM) | Chủ fork, Annotator & QC c2, Overlap (c1-r2) | Quản lý fork nhóm; gán nhãn state & 50 điểm landmark cho `g01-c2` và `g01-c2r`; tự review cờ lỗi, sửa trên CVAT và điền phiếu QC cho `c2`; gán độc lập bản overlap `g01-c1-r2` để đo đồng thuận. |
-| C (VTN) | Annotator & QC c3, Adjudicator, Report | Gán nhãn state & 50 điểm landmark cho `g01-c3` và `g01-c3r`; tự review cờ lỗi, sửa trên CVAT và điền phiếu QC cho `c3`; phân xử bất đồng giữa `c1` và `c1-r2`, tổng hợp và viết `report.md`. |
+| Thành viên | Nhánh Git | Vai trò | Đóng góp |
+|---|---|---|---|
+| A — Cao Thị Thúy Hiền (`CTTH`) | `cao-thi-thuy-hien` | Data Engineer / QC, Annotator `c1` | Gán nhãn `face_state` & 50 điểm landmark cho `g01-c1` và ảnh thật `g01-c1r`; tự review 11 cờ lỗi, sửa trên CVAT và điền phiếu QC cho `c1`; hợp nhất 3 nhánh và chạy pipeline tổng hợp (`normalize`, `check`, `compare`, `qc`). |
+| B — Nguyễn Khoa Minh (`NKM`) | `nguyen-khoa-minh` | Chủ fork, Annotator `c2`, Overlap `c1-r2` | Quản lý fork nhóm; gán nhãn `face_state` & 50 điểm landmark cho `g01-c2` và ảnh thật `g01-c2r`; review 8 cờ lỗi, sửa trên CVAT và điền phiếu QC cho `c2`; gán độc lập bản overlap `g01-c1-r2` (video + 3 ảnh tổng hợp) để đo đồng thuận. |
+| C — Vũ Thị Nhung (`VTN`) | `vu-thi-nhung` | Annotator `c3`, Adjudicator, Report | Gán nhãn `face_state` & 50 điểm landmark cho `g01-c3` và ảnh thật `g01-c3r`; review 9 cờ lỗi, sửa trên CVAT và điền phiếu QC cho `c3`; phân xử bất đồng độc lập giữa `c1` và `c1-r2`, tổng hợp số liệu và viết `report.md`. |
