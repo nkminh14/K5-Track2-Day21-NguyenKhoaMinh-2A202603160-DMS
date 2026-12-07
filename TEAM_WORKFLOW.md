@@ -31,17 +31,17 @@ python -m dms_lab preflight --config config/lab.yaml --cvat on
 
 | Vai | Mã thành viên | Nhánh Git | Job gán nhãn & tự QC từ A → Z | Các tệp riêng của vai (không đụng người khác) |
 |---|---|---|---|---|
-| **A** | **CTTH** | `member-a` | **`c1`** (`g01-c1` video + 3 ảnh tổng hợp + ảnh thật `g01-c1r`) + chạy lệnh gộp `finalize` cuối | `team_parts/review_A.csv`, `team_parts/qc_form_A.csv`, `team_parts/notes_A.md` |
-| **B** | **NKM** *(chủ fork)* | `member-b` | 1) **`c2`** (`g01-c2` video + 3 ảnh tổng hợp + ảnh thật `g01-c2r`)<br>2) **Overlap `c1-r2`** (video `g01-c1` + 3 ảnh tổng hợp — **không xem bài của A trước khi xong**) | `team_parts/review_B.csv`, `team_parts/qc_form_B.csv`, `team_parts/notes_B.md` |
-| **C** | **VTN** | `member-c` | **`c3`** (`g01-c3` video + 3 ảnh tổng hợp + ảnh thật `g01-c3r`) + hoàn thiện `submission/report.md` & phân xử `c1` vs `c1-r2` | `team_parts/review_C.csv`, `team_parts/qc_form_C.csv`, `team_parts/notes_C.md` |
+| **A** | **CTTH** | `cao-thi-thuy-hien` | **`c1`** (`g01-c1` video + 3 ảnh tổng hợp + ảnh thật `g01-c1r`) + chạy lệnh gộp `finalize` cuối | `team_parts/review_A.csv`, `team_parts/qc_form_A.csv`, `team_parts/notes_A.md` |
+| **B** | **NKM** *(chủ fork)* | `nguyen-khoa-minh` | 1) **`c2`** (`g01-c2` video + 3 ảnh tổng hợp + ảnh thật `g01-c2r`)<br>2) **Overlap `c1-r2`** (video `g01-c1` + 3 ảnh tổng hợp — **không xem bài của A trước khi xong**) | `team_parts/review_B.csv`, `team_parts/qc_form_B.csv`, `team_parts/notes_B.md` |
+| **C** | **VTN** | `vu-thi-nhung` | **`c3`** (`g01-c3` video + 3 ảnh tổng hợp + ảnh thật `g01-c3r`) + hoàn thiện `submission/report.md` & phân xử `c1` vs `c1-r2` | `team_parts/review_C.csv`, `team_parts/qc_form_C.csv`, `team_parts/notes_C.md` |
 
 ---
 
 ## 2. Lệnh làm trọn gói của từng thành viên (Push 1 lần là xong việc cá nhân)
 
-### Thành viên A (`CTTH` — Clip `c1`, nhánh `member-a`)
+### Thành viên A (`CTTH` — Clip `c1`, nhánh `cao-thi-thuy-hien`)
 ```powershell
-git checkout -b member-a
+git checkout -b cao-thi-thuy-hien
 
 # Bước 1: Tạo task c1 trên CVAT local
 python scripts/team_workflow.py tasks --role A          # xem dry-run
@@ -67,16 +67,16 @@ python scripts/team_workflow.py pack --role A --stage after
 python scripts/team_workflow.py check-member --role A
 git add submission/exports/before submission/exports/after team_parts/review_A.csv team_parts/qc_form_A.csv team_parts/notes_A.md
 git commit -m "member A: complete c1 labels and self-QC"
-git push -u origin member-a
+git push -u origin cao-thi-thuy-hien
 ```
 
 ---
 
-### Thành viên B (`NKM` — Clip `c2` + Overlap `c1-r2`, nhánh `member-b`)
-> **Quy tắc độc lập:** Không mở xem nhánh `member-a` cho tới khi bạn đã xuất xong `overlap`!
+### Thành viên B (`NKM` — Clip `c2` + Overlap `c1-r2`, nhánh `nguyen-khoa-minh`)
+> **Quy tắc độc lập:** Không mở xem nhánh `cao-thi-thuy-hien` cho tới khi bạn đã xuất xong `overlap`!
 
 ```powershell
-git checkout -b member-b
+git checkout -b nguyen-khoa-minh
 
 # Bước 1: Tạo task c2 và c1-r2 trên CVAT local
 python scripts/team_workflow.py tasks --role B          # xem dry-run
@@ -98,14 +98,14 @@ python scripts/team_workflow.py pack --role B --stage after
 python scripts/team_workflow.py check-member --role B
 git add submission/exports/before submission/exports/after submission/exports/overlap team_parts/review_B.csv team_parts/qc_form_B.csv team_parts/notes_B.md
 git commit -m "member B: complete c2 labels, self-QC, and c1-r2 overlap"
-git push -u origin member-b
+git push -u origin nguyen-khoa-minh
 ```
 
 ---
 
-### Thành viên C (`VTN` — Clip `c3`, nhánh `member-c`)
+### Thành viên C (`VTN` — Clip `c3`, nhánh `vu-thi-nhung`)
 ```powershell
-git checkout -b member-c
+git checkout -b vu-thi-nhung
 
 # Bước 1: Tạo task c3 trên CVAT local
 python scripts/team_workflow.py tasks --role C          # xem dry-run
@@ -126,18 +126,18 @@ python scripts/team_workflow.py pack --role C --stage after
 python scripts/team_workflow.py check-member --role C
 git add submission/exports/before submission/exports/after team_parts/review_C.csv team_parts/qc_form_C.csv team_parts/notes_C.md
 git commit -m "member C: complete c3 labels and self-QC"
-git push -u origin member-c
+git push -u origin vu-thi-nhung
 ```
 
 ---
 
-## 3. Bước chốt cuối cùng (khi cả 3 nhánh `member-a`, `member-b`, `member-c` đã push xong)
+## 3. Bước chốt cuối cùng (khi cả 3 nhánh `cao-thi-thuy-hien`, `nguyen-khoa-minh`, `vu-thi-nhung` đã push xong)
 
 1. **A (`CTTH`)** gộp cả 3 nhánh vào `main` và chạy **1 lệnh `finalize` duy nhất** (tự động ghép `review_A/B/C.csv` → `submission/qc/review_log.csv`, ghép `qc_form_A/B/C.csv` → `submission/qc/qc_form.csv`, sinh `normalized/`, `qc/before/`, `qc/after/`, `agreement.json`, `qc_summary.json`):
    ```powershell
    git checkout main
    git fetch origin
-   git merge origin/member-a origin/member-b origin/member-c
+   git merge origin/cao-thi-thuy-hien origin/nguyen-khoa-minh origin/vu-thi-nhung
    python scripts/team_workflow.py finalize
    ```
 2. Điền nốt số liệu tổng hợp (từ `submission/qc/before/summary.json`, `submission/qc/after/summary.json`, `submission/qc/agreement.json`, `submission/qc/qc_summary.json` và `team_parts/notes_A/B/C.md`) vào **`submission/report.md`** (xóa hết chữ `TODO`), rồi chạy lại `python scripts/team_workflow.py finalize` để xác nhận `[PASS]`.

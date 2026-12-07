@@ -344,7 +344,8 @@ def cmd_check_member(a: argparse.Namespace) -> int:
     add_paths = "submission/exports/before submission/exports/after team_parts"
     if role == "B":
         add_paths = "submission/exports/before submission/exports/after submission/exports/overlap team_parts"
-    print(f"Chay lenh sau de day len Git:\n  git add {add_paths}\n  git commit -m \"member {role}: complete labels and self-QC\"\n  git push -u origin member-{role.lower()}")
+    ROLE_BRANCH = {"A": "cao-thi-thuy-hien", "B": "nguyen-khoa-minh", "C": "vu-thi-nhung"}
+    print(f"Chay lenh sau de day len Git:\n  git add {add_paths}\n  git commit -m \"member {role}: complete labels and self-QC\"\n  git push -u origin {ROLE_BRANCH[role]}")
     return 0
 
 

@@ -1,0 +1,49 @@
+{
+  "before": {
+    "decision": "Rework (batch)",
+    "reasons": [
+      "error rate > 10% in layer(s) ['B_events']"
+    ],
+    "rates": {
+      "A_state_frames": {
+        "n": 1440,
+        "confirmed_errors": 79,
+        "rate": 0.05486111111111111
+      },
+      "A_landmark_points": {
+        "n": 600,
+        "confirmed_errors": 48,
+        "rate": 0.08
+      },
+      "B_events": {
+        "n": 5,
+        "confirmed_errors": 4,
+        "rate": 0.8
+      }
+    }
+  },
+  "after": {
+    "decision": "Release",
+    "reasons": [
+      "every layer <= 5%, no unresolved critical/systemic issue, review complete"
+    ],
+    "rates": {
+      "A_state_frames": {
+        "n": 1440,
+        "confirmed_errors": 24,
+        "rate": 0.016666666666666666
+      },
+      "A_landmark_points": {
+        "n": 600,
+        "confirmed_errors": 14,
+        "rate": 0.023333333333333334
+      },
+      "B_events": {
+        "n": 4,
+        "confirmed_errors": 0,
+        "rate": 0.0
+      }
+    },
+    "caveat": "Decision on the checked sample only; not a product/Euro NCAP claim."
+  }
+}

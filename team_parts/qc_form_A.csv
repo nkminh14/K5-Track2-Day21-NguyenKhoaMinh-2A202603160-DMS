@@ -1,19 +1,19 @@
 layer,item_id,clip_id,sample_id,result,issue_id,evidence,reviewer,reviewed_at,version
 A,A1,g01-c1,frames 0..479,pass,,480 frames checked: valid v1.1 enums and single driver track drv-g01 across entire clip,A (CTTH),2026-12-07,68483fe04394
-A,A2,g01-c1,frames 0..479,pass,,Verified open/half/closed thresholds (blinks 193..195, half 230..248, closed runs 18..33 & 278..293),A (CTTH),2026-12-07,68483fe04394
+A,A2,g01-c1,frames 0..479,pass,,"Verified open/half/closed thresholds (blinks 193..195, half 230..248, closed runs 18..33 & 278..293)",A (CTTH),2026-12-07,68483fe04394
 A,A3,g01-c1,frames 0..479,n/a,,No mask or sunglasses occlusion in synthetic fatigue clip g01-c1,A (CTTH),2026-12-07,68483fe04394
 A,A4,g01-c1,clips.csv,pass,,Modality recorded accurately as synthetic_rgb (never mislabelled as NIR),A (CTTH),2026-12-07,68483fe04394
 A,A5,g01-c1,"frames 140..147, 468..479",pass,UNKNOWN_NO_REASON-51649b2cf5,Asymmetric eyes 140..147 set review_reason=asymmetric & can_review=true; clip-end 468..479 set partial_event,A (CTTH),2026-12-07,68483fe04394
 A,A6,g01-c1,"f00024, f00143, f00292",pass,BAD_GROUP-2557fb768f,All 3 synthetic anchors have 7 skeletons (50 IDs 0..49) + face box g01-c1-drv grouped in one group_id,A (CTTH),2026-12-07,68483fe04394
 A,A7,g01-c1,"f00024, f00143, f00292",pass,,Image-left/right topology verified; closed eyelids/lips co-located cleanly without edge crossings,A (CTTH),2026-12-07,68483fe04394
 A,A8,g01-c1,clips.csv,pass,,driver_id=drv-g01 and CC0-synthetic / perm-synth-0001 verified in manifest,A (CTTH),2026-12-07,68483fe04394
-B,B1,g01-c1,events.csv,pass,,All 3 eyes_closed intervals (18..33, 278..293, 468..479) lie strictly within visible frames 0..479,A (CTTH),2026-12-07,68483fe04394
+B,B1,g01-c1,events.csv,pass,,"All 3 eyes_closed intervals (18..33, 278..293, 468..479) lie strictly within visible frames 0..479",A (CTTH),2026-12-07,68483fe04394
 B,B2,g01-c1,events.csv,pass,,Confirmed eyes_closed runs are 16 frames (>=16); 3-frame blink 193..195 and 29-frame yawn 331..359 kept false,A (CTTH),2026-12-07,68483fe04394
-B,B3,g01-c1,states.csv,pass,,Event true at start (18, 278, 468) and false at exact end+1 (34, 294),A (CTTH),2026-12-07,68483fe04394
+B,B3,g01-c1,states.csv,pass,,"Event true at start (18, 278, 468) and false at exact end+1 (34, 294)",A (CTTH),2026-12-07,68483fe04394
 B,B4,g01-c1,events.csv,pass,EVENT_STATE_CONFLICT-163e9921f0,Fixed missed eyes_closed events at 18..33 and 278..293 after before-check review; 0 extra events,A (CTTH),2026-12-07,68483fe04394
 B,B5,g01-c1,events.csv,pass,,No overlapping same-type events; CVAT export round-trip verified,A (CTTH),2026-12-07,68483fe04394
 B,B6,g01-c1,"frames 140..147, 468..479",pass,EVENT_STATE_CONFLICT-1c4a06711c,Asymmetric 140..147 marked eyes_closed_event=unknown; boundary run 468..479 marked pending with partial_event,A (CTTH),2026-12-07,68483fe04394
 B,B7,g01-c1,events.csv,pass,,Export SHA-256 and guideline dms-lab-v1.1 consistent across normalized outputs,A (CTTH),2026-12-07,68483fe04394
-A,A6,g01-c1r,g01-c1r_lapa_3955689260_0.jpg,pass,BAD_GROUP-77b83def2d,Target face (336,348) face_uid=g01-c1r-drv + 7 skeletons (50 IDs); right-side hidden points occluded with reason=pose,A (CTTH),2026-12-07,68483fe04394
+A,A6,g01-c1r,g01-c1r_lapa_3955689260_0.jpg,pass,BAD_GROUP-77b83def2d,"Target face (336,348) face_uid=g01-c1r-drv + 7 skeletons (50 IDs); right-side hidden points occluded with reason=pose",A (CTTH),2026-12-07,68483fe04394
 A,A7,g01-c1r,g01-c1r_lapa_3955689260_0.jpg,pass,,All 50 points carry valid pixel coordinates (no outside/null on LaPa evaluation face) following right-profile anatomy,A (CTTH),2026-12-07,68483fe04394
-A,A8,g01-c1r,clips.csv,pass,,Central target face near (336,348) labelled; LaPa-non-commercial-teaching licence verified,A (CTTH),2026-12-07,68483fe04394
+A,A8,g01-c1r,clips.csv,pass,,"Central target face near (336,348) labelled; LaPa-non-commercial-teaching licence verified",A (CTTH),2026-12-07,68483fe04394

@@ -206,3 +206,13 @@ Tests: 81 passed, 1 skipped; demo rehearse offline PASS.
 | Offline demo rehearsal | `python -m dms_lab demo rehearse --mode offline` | **PASS** (offline synthetic fixture only — not a live round-trip) |
 | PII sanitizer smoke check | `scripts/team_workflow.py` (`sanitize_zip_to` + `verify_clean_zip`) | **PASS** (`<owner>`/`<assignee>` stripped, XML parsed cleanly) |
 
+## Group g01 final merge & submission verification (2026-12-07)
+
+| What | Command | Result |
+|---|---|---|
+| Preflight (offline, g01 package present) | `python -m dms_lab preflight --cvat off` | 24 checks, **0 FAIL**, 5 WARN (Python 3.12.6; FFmpeg not on host PATH) |
+| Unit / fixture tests | `python -m pytest -q` | **78 passed, 7 skipped** (FFmpeg-dependent probe tests skipped cleanly) |
+| Offline demo rehearsal | `python -m dms_lab demo rehearse --mode offline` | **PASS** (offline synthetic fixture only — not a live round-trip) |
+| Group g01 submission audit (`c1`, `c2`, `c3`, `c1-r2`) | `python scripts/team_workflow.py finalize` | **PASS** (14 clean ZIPs, `states=1440`, `landmarks=600`, `faces=12`, `events=4`; `before` 25 flags / `Rework (batch)` → `after` 0 blocker, 0 error, 9 reviewed `false_positive` / `Release`; overlap `frame_error_rate=0.0854`, `point_error_rate=0.0733`, `events F1=1.0`) |
+
+
